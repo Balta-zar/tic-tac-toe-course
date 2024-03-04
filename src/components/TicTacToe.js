@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Board from "./Board";
 import { calculateWinner, isMoveValid } from "./HelperFunctions";
 
@@ -28,11 +28,14 @@ const TicTacToe = (props) => {
 
     const handleClick = (move) => {
         if (!isMoveValid(squares, move)) { return; }
+        props.socket.send(JSON.stringify({"action": "game_click", "move": move}));
+    }
 
+    const handleNewMove = (move) => {
         setXIsNext((currentXIsNext) => {
             setSquares((currentSquares) => {
                 const newSquares = [...currentSquares];
-                newSquares[move] = xIsNext ? "X" : "O";
+                newSquares[move] = currentXIsNext ? "X" : "O";
                 const winner = calculateWinner(newSquares);
                 if (winner) {
                     setWinner(winner);
@@ -42,6 +45,26 @@ const TicTacToe = (props) => {
             return !currentXIsNext;
         });
     }
+
+    const handleServerMessage = (event) => {
+        const message = JSON.parse(event["data"]);
+        if (message.event_name === "new_move") {
+            const move = message.data.move;
+            handleNewMove(move);
+        }
+    }
+
+    useEffect(() => {
+        if (props.socket) {
+            props.socket.addEventListener("message", handleServerMessage);
+        }
+
+        return () => {
+            if (props.socket) {
+                props.socket.removeEventListener("message", handleServerMessage);
+            }
+        }
+    }, [props.socket]);
 
     return (
         <div style={{ backgroundColor: "gray" }}>
