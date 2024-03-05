@@ -19,7 +19,7 @@ function App({ signOut, user }) {
     const [socketState, setSocketState] = useState("connecting");
 
     useEffect(() => {
-        const newSocket = new WebSocket("wss://li6fy1ipz4.execute-api.eu-north-1.amazonaws.com/production/");
+        const newSocket = new WebSocket("wss://li6fy1ipz4.execute-api.eu-north-1.amazonaws.com/production?Authorizer=something_secret");
 
         newSocket.addEventListener("open", () => {
             setSocketState("connected");
@@ -38,7 +38,7 @@ function App({ signOut, user }) {
     }, []);
 
     const reconnect = () => {
-        const newSocket = new WebSocket("wss://li6fy1ipz4.execute-api.eu-north-1.amazonaws.com/production/");
+        const newSocket = new WebSocket("wss://li6fy1ipz4.execute-api.eu-north-1.amazonaws.com/production?Authorizer=something_secret");
 
         newSocket.addEventListener("open", () => {
             setSocketState("connected");
