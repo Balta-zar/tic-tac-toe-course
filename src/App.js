@@ -1,7 +1,19 @@
 import TicTacToe from "./components/TicTacToe";
 import { useState, useEffect } from "react";
+import { Amplify } from "aws-amplify";
+import { withAuthenticator } from "@aws-amplify/ui-react";
+import "@aws-amplify/ui-react/styles.css";
 
-function App() {
+Amplify.configure({
+    Auth: {
+        Cognito: {
+            userPoolId: "eu-north-1_eeln00bBd",
+            userPoolClientId: "52ta5begrr1ve3t7tlr5lfg3i0"
+        }
+    }
+});
+
+function App({ signOut, user }) {
     const [socket, setSocket] = useState(null);
     // connecting, connected, disconnected
     const [socketState, setSocketState] = useState("connecting");
@@ -44,6 +56,12 @@ function App() {
 
     return (
         <>
+            <div style={{ textAlign: "center" }}>
+                Welcome { user.username }
+                <button onClick={signOut}>Sign out</button>
+            </div>
+
+                
             {socketState === "connected" &&
                 <div>
                     <TicTacToe socket={socket} />
@@ -60,4 +78,9 @@ function App() {
     );
 }
 
-export default App;
+export default withAuthenticator(App, {
+    signUpAttributes: ["email"]
+});
+
+
+
