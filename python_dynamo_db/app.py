@@ -6,11 +6,18 @@ def get_user(username):
 def get_game(username, game_id):
     return Game.get_game(username, game_id)
 
+def get_user_playing_games(username):
+    user = get_user(username)
+    return user.get_playing_games()
+
 # user = get_user("james")
 # print(user)
 
 # game = get_game("james", "aaaaaa")
 
-james = get_user("james")
-games = james.get_finished_games()
+# james = get_user("james")
+# games = james.get_finished_games()
+# print(games)
+
+games = get_user_playing_games("james")
 print(games)

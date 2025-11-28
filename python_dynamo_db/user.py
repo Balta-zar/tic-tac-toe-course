@@ -41,3 +41,7 @@ class User:
         items = db_client.query_by_pk_and_sk_begins_with(f"user#{self.username}",
                                                          "game_finished")
         return [Game.from_item(item) for item in items]
+
+    def get_playing_games(self):
+        items = db_client.query_by_lsi(f"user#{self.username}", "game_playing")
+        return [Game.from_item(item) for item in items]

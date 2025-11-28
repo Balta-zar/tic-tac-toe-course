@@ -26,4 +26,15 @@ class DBWrapper:
             ScanIndexForward=False
         )["Items"]
 
+    def query_by_lsi(self, pk_value, lsi_value):
+        return self.dynamo_db_client.query(
+            TableName=self.table_name,
+            IndexName="LSI_status",
+            KeyConditionExpression='PK = :pk_key AND gsi_status = :gsi_status',
+            ExpressionAttributeValues = {
+                ":pk_key": {"S": pk_value},
+                ":gsi_status": {"S": lsi_value},
+            }
+        )["Items"]
+
 db_client = DBWrapper("tictactoe_db")
