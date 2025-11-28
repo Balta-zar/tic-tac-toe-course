@@ -3,5 +3,14 @@ from user import User
 def get_user(username):
     return User.get_user(username)
 
-user = get_user("james")
-print(user)
+def get_game(username, game_id):
+    return Game.get_game(username, game_id)
+
+# user = get_user("james")
+# print(user)
+
+# game = get_game("james", "aaaaaa")
+
+james = get_user("james")
+games = james.get_finished_games()
+print(games)

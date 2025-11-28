@@ -15,4 +15,15 @@ class DBWrapper:
             }
         )["Items"]
 
+    def query_by_pk_and_sk_begins_with(self, pk_value, sk_begins_with):
+        return self.dynamo_db_client.query(
+            TableName=self.table_name,
+            KeyConditionExpression='PK = :pk_key AND begins_with (SK, :sk_key)',
+            ExpressionAttributeValues = {
+                ":pk_key": {"S": pk_value},
+                ":sk_key": {"S": sk_begins_with},
+            },
+            ScanIndexForward=False
+        )["Items"]
+
 db_client = DBWrapper("tictactoe_db")

@@ -1,4 +1,5 @@
 from client import db_client
+from game import Game
 
 class User:
     def __init__(self, username, connection_id=None, gsi_status="user_disconnected",
@@ -35,3 +36,8 @@ class User:
     def get_user(cls, username):
         items = db_client.query_by_pk_and_sk(f"user#{username}", f"user#{username}")
         return cls.from_item(items[0])
+
+    def get_finished_games(self):
+        items = db_client.query_by_pk_and_sk_begins_with(f"user#{self.username}",
+                                                         "game_finished")
+        return [Game.from_item(item) for item in items]
