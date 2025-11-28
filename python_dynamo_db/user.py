@@ -50,3 +50,10 @@ class User:
     def get_connected_users(cls):
         items = db_client.query_by_gsi("user_connected")
         return [cls.from_item(item) for item in items]
+
+    def get_opponents(self):
+        playing_games = self.get_playing_games()
+        opponent_usernames = set()
+        for playing_game in playing_games:
+            opponent_usernames.add(playing_game.opponent)
+        return [User.get_user(opponent_username) for opponent_username in opponent_usernames]
