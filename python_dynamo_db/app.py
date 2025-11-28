@@ -1,7 +1,7 @@
-from client import db_client
+from user import User
 
 def get_user(username):
-    return db_client.query_by_pk_and_sk(f"user#{username}", f"user#{username}")
+    return User.get_user(username)
 
 user = get_user("james")
 print(user)

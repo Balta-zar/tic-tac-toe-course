@@ -1,0 +1,37 @@
+from client import db_client
+
+class User:
+    def __init__(self, username, connection_id=None, gsi_status="user_disconnected",
+                 x_played=0, x_won=0, x_draw=0, o_played=0, o_won=0, o_draw=0, points=0):
+        self.username = username
+        self.connection_id = connection_id
+        self.gsi_status = gsi_status
+        self.x_played = x_played
+        self.x_won = x_won
+        self.x_draw = x_draw
+        self.o_played = o_played
+        self.o_draw = o_draw
+        self.points = points
+
+    def __repr__(self):
+        return str(self.__dict__)
+
+    @classmethod
+    def from_item(cls, item):
+        return cls(
+            username = item["username"]["S"],
+            connection_id = item["connection_id"]["S"],
+            gsi_status = item["gsi_status"]["S"],
+            x_played = int(item["x_played"]["N"]),
+            x_won = int(item["x_won"]["N"]),
+            x_draw = int(item["x_draw"]["N"]),
+            o_played = int(item["o_played"]["N"]),
+            o_won = int(item["o_won"]["N"]),
+            o_draw = int(item["o_draw"]["N"]),
+            points = int(item["points"]["N"]),
+        )
+
+    @classmethod
+    def get_user(cls, username):
+        items = db_client.query_by_pk_and_sk(f"user#{username}", f"user#{username}")
+        return cls.from_item(items[0])
