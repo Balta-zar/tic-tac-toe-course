@@ -45,3 +45,8 @@ class User:
     def get_playing_games(self):
         items = db_client.query_by_lsi(f"user#{self.username}", "game_playing")
         return [Game.from_item(item) for item in items]
+
+    @classmethod
+    def get_connected_users(cls):
+        items = db_client.query_by_gsi("user_connected")
+        return [cls.from_item(item) for item in items]

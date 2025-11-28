@@ -23,5 +23,8 @@ def get_user_playing_games(username):
 # games = get_user_playing_games("james")
 # print(games)
 
-open_games = Game.get_open_games()
-print(open_games)
+# open_games = Game.get_open_games()
+# print(open_games)
+
+connected_users = User.get_connected_users()
+print(connected_users)
