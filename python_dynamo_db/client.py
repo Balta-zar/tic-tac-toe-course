@@ -37,4 +37,15 @@ class DBWrapper:
             }
         )["Items"]
 
+    def query_by_gsi(self, gsi_value):
+        return self.dynamo_db_client.query(
+            TableName=self.table_name,
+            IndexName="GSI_status",
+            KeyConditionExpression='gsi_status = :gsi_status',
+            ExpressionAttributeValues = {
+                ":gsi_status": {"S": gsi_value}
+            },
+            ScanIndexForward=False
+        )["Items"]
+
 db_client = DBWrapper("tictactoe_db")

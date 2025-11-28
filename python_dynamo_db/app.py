@@ -1,4 +1,5 @@
 from user import User
+from game import Game
 
 def get_user(username):
     return User.get_user(username)
@@ -19,5 +20,8 @@ def get_user_playing_games(username):
 # games = james.get_finished_games()
 # print(games)
 
-games = get_user_playing_games("james")
-print(games)
+# games = get_user_playing_games("james")
+# print(games)
+
+open_games = Game.get_open_games()
+print(open_games)

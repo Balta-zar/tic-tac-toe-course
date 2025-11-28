@@ -37,3 +37,8 @@ class Game:
     def get_game(cls, username, game_id):
         items = db_client.query_by_pk_and_sk(f"user#{username}", f"user#{game_id}")
         return cls.from_item(items[0])
+
+    @classmethod
+    def get_open_games(cls):
+        items = db_client.query_by_gsi("game_open")
+        return [cls.from_item(item) for item in items]
