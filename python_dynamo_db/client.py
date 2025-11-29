@@ -48,4 +48,7 @@ class DBWrapper:
             ScanIndexForward=False
         )["Items"]
 
+    def put_item(self, item):
+        return self.dynamo_db_client.put_item(TableName=self.table_name, Item=item)
+
 db_client = DBWrapper("tictactoe_db")

@@ -2,7 +2,7 @@ from client import db_client
 from game import Game
 
 class User:
-    def __init__(self, username, connection_id=None, gsi_status="user_disconnected",
+    def __init__(self, username, connection_id="", gsi_status="user_disconnected",
                  x_played=0, x_won=0, x_draw=0, o_played=0, o_won=0, o_draw=0, points=0):
         self.username = username
         self.connection_id = connection_id
@@ -11,6 +11,7 @@ class User:
         self.x_won = x_won
         self.x_draw = x_draw
         self.o_played = o_played
+        self.o_won = o_won
         self.o_draw = o_draw
         self.points = points
 
@@ -31,6 +32,22 @@ class User:
             o_draw = int(item["o_draw"]["N"]),
             points = int(item["points"]["N"]),
         )
+
+    def to_item(self):
+        return {
+            "PK": {"S": f"user#{self.username}"},
+            "SK": {"S": f"user#{self.username}"},
+            "username": {"S": self.username},
+            "connection_id": {"S": self.connection_id},
+            "gsi_status": {"S": self.gsi_status},
+            "x_played": {"N": str(self.x_played)},
+            "x_won": {"N": str(self.x_won)},
+            "x_draw": {"N": str(self.x_draw)},
+            "o_played": {"N": str(self.o_played)},
+            "o_won": {"N": str(self.o_won)},
+            "o_draw": {"N": str(self.o_draw)},
+            "points": {"N": str(self.points)},
+        }
 
     @classmethod
     def get_user(cls, username):
@@ -57,3 +74,6 @@ class User:
         for playing_game in playing_games:
             opponent_usernames.add(playing_game.opponent)
         return [User.get_user(opponent_username) for opponent_username in opponent_usernames]
+
+    def create_user(self):
+        db_client.put_item(self.to_item())
