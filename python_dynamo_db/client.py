@@ -78,4 +78,29 @@ class DBWrapper:
             }
         )
 
+    def transact_write(self, put_items=None, delete_items=None):
+        transaction_items = []
+
+        if put_items is not None:
+            for item in put_items:
+                item = {
+                    "Put": {
+                        "TableName": self.table_name,
+                        "Item": item
+                    }
+                }
+                transaction_items.append(item)
+
+        if delete_items is not None:
+            for item in delete_items:
+                item = {
+                    "Delete": {
+                        "TableName": self.table_name,
+                        "Key": item
+                    }
+                }
+                transaction_items.append(item)
+
+        self.dynamo_db_client.transact_write_items(TransactItems=transaction_items)
+
 db_client = DBWrapper("tictactoe_db")
