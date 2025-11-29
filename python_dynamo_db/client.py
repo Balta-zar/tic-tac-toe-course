@@ -51,4 +51,31 @@ class DBWrapper:
     def put_item(self, item):
         return self.dynamo_db_client.put_item(TableName=self.table_name, Item=item)
 
+    def connect(self, username, connection_id):
+        return self.dynamo_db_client.update_item(
+            TableName=self.table_name,
+            Key={
+                "PK": {"S": f"user#{username}"},
+                "SK": {"S": f"user#{username}"}
+            },
+            UpdateExpression = "set connection_id = :connection_id, gsi_status =:gsi_status",
+            ExpressionAttributeValues = {
+                ":connection_id": {"S": connection_id},
+                ":gsi_status": {"S": "user_connected"},
+            }
+        )
+
+    def disconnect(self, username):
+        return self.dynamo_db_client.update_item(
+            TableName=self.table_name,
+            Key={
+                "PK": {"S": f"user#{username}"},
+                "SK": {"S": f"user#{username}"}
+            },
+            UpdateExpression = "set gsi_status =:gsi_status",
+            ExpressionAttributeValues = {
+                ":gsi_status": {"S": "user_disconnected"}
+            }
+        )
+
 db_client = DBWrapper("tictactoe_db")

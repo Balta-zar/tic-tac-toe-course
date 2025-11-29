@@ -77,3 +77,9 @@ class User:
 
     def create_user(self):
         db_client.put_item(self.to_item())
+
+    def connect(self):
+        db_client.connect(self.username, self.connection_id)
+
+    def disconnect(self):
+        db_client.disconnect(self.username)
