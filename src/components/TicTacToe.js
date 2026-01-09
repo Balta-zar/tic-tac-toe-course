@@ -67,7 +67,7 @@ const TicTacToe = (props) => {
     }, [props.socket]);
 
     return (
-        <div style={{ backgroundColor: "gray" }}>
+        <div>
             {(winner === "O" || winner === "X") && (
                 <div style={winnerStyle}>Winner is {winner}</div>
             )}
