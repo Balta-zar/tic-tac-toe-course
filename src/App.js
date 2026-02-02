@@ -1,4 +1,5 @@
 import TicTacToe from "./components/TicTacToe";
+import OpenGames from "./components/OpenGames";
 import { useState, useEffect } from "react";
 import { Amplify } from "aws-amplify";
 import { withAuthenticator } from "@aws-amplify/ui-react";
@@ -91,9 +92,7 @@ function App({ signOut, user }) {
                 <Container fluid>
                     <Row>
                         <Col lg="2" style={{ backgroundColor: "#c2c6cc"}}>
-                            CREATE GAME
-                            <br/>
-                            List all open games
+                            <OpenGames socket={socket} />
                         </Col>
                         <Col lg="8" style={{ backgroundColor: "gray" }}>
                             <Row>
