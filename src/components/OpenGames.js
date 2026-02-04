@@ -8,6 +8,8 @@ const OpenGames = (props) => {
         const message = JSON.parse(event["data"]);
         if (message.event_name === "new_game") {
             setOpenGames(currentGames => [...currentGames, message.data])
+        } else if (message.event_name === "open_games") {
+            setOpenGames(message.data);
         }
     }
 
@@ -15,9 +17,18 @@ const OpenGames = (props) => {
         props.socket.send(JSON.stringify({"action": "create_game"}));
     }
 
+    const joinGame = (gameId, gameCreator) => {
+        props.socket.send(JSON.stringify({
+            "action": "join_game",
+            "game_id": gameId,
+            "game_creator": gameCreator
+        }));
+    }
+
     useEffect(() => {
         if (props.socket) {
             props.socket.addEventListener("message", handleServerMessage);
+            props.socket.send(JSON.stringify({"action": "get_open_games"}));
         }
 
         return () => {
@@ -33,7 +44,18 @@ const OpenGames = (props) => {
             <br/>
             List all open games:
             <br/>
-            {JSON.stringify(openGames)}
+            {openGames.map((game) => {
+                return (
+                    <div key={game["game_id"]} style={{ marginBotom: "5px" }}>
+                        {game["game_creator"]}
+                        {game["game_creator"] !== props.username &&
+                            <Button onClick={ () => joinGame(game["game_id"], game["game_creator"]) }>
+                                Join game
+                            </Button>
+                        }
+                    </div>
+                )
+            })}
         </>
     )
 }

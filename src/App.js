@@ -92,7 +92,7 @@ function App({ signOut, user }) {
                 <Container fluid>
                     <Row>
                         <Col lg="2" style={{ backgroundColor: "#c2c6cc"}}>
-                            <OpenGames socket={socket} />
+                            <OpenGames socket={socket} username={user.username} />
                         </Col>
                         <Col lg="8" style={{ backgroundColor: "gray" }}>
                             <Row>
