@@ -1,5 +1,5 @@
-import TicTacToe from "./components/TicTacToe";
 import OpenGames from "./components/OpenGames";
+import PlayingGames from "./components/PlayingGames";
 import { useState, useEffect } from "react";
 import { Amplify } from "aws-amplify";
 import { withAuthenticator } from "@aws-amplify/ui-react";
@@ -95,11 +95,7 @@ function App({ signOut, user }) {
                             <OpenGames socket={socket} username={user.username} />
                         </Col>
                         <Col lg="8" style={{ backgroundColor: "gray" }}>
-                            <Row>
-                                <Col lg="6"><TicTacToe socket={socket} /></Col>
-                                <Col lg="6"><TicTacToe socket={socket} /></Col>
-                                <Col lg="6"><TicTacToe socket={socket} /></Col>
-                            </Row>
+                            <PlayingGames socket={socket} username={user.username} />
                         </Col>
                         <Col lg="2" style={{ backgroundColor: "#c2c6cc"}}>
                             User stats
