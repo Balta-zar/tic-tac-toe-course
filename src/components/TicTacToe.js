@@ -28,7 +28,14 @@ const TicTacToe = (props) => {
 
     const handleClick = (move) => {
         if (!isMoveValid(squares, move)) { return; }
-        props.socket.send(JSON.stringify({"action": "game_click", "move": move}));
+        props.socket.send(JSON.stringify(
+            {
+                "action": "game_click",
+                "move": move,
+                "game_id": props.game.game_id,
+                "opponent": props.game.opponent
+            }
+        ));
     }
 
     const handleNewMove = (move) => {
@@ -48,7 +55,7 @@ const TicTacToe = (props) => {
 
     const handleServerMessage = (event) => {
         const message = JSON.parse(event["data"]);
-        if (message.event_name === "new_move") {
+        if (message.event_name === "new_move" && message.data.game_id === props.game.game_id) {
             const move = message.data.move;
             handleNewMove(move);
         }

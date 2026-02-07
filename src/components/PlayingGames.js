@@ -33,7 +33,10 @@ const PlayingGames = (props) => {
                 {playingGames.map((game) => {
                     return (
                         <Col lg="6" key={game["game_id"]}>
-                            <TicTacToe socket={props.socket} />
+                            <TicTacToe
+                                game={game}
+                                username={props.username}
+                                socket={props.socket} />
                         </Col>
                     )
                 })}
